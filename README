@@ -1,0 +1,23 @@
+Hybrid Serverless + Containers Capstone Project
+
+This project demonstrates a robust, event-driven architecture combining containerized APIs with serverless background processing. An API running on Amazon EKS handles synchronous requests, while heavy or long-running tasks are offloaded to AWS Lambda and Step Functions, orchestrated via Amazon EventBridge.
+
+Core Architecture
+
+Public API: A Go/Node/Python application running in Docker containers on Amazon EKS.
+
+Async Jobs: Triggered by events (e.g., S3 object creation), managed by a Step Functions state machine, and executed by Lambda functions.
+
+Data Storage: DynamoDB for job metadata, S3 for large payloads/artifacts, and an optional RDS Postgres instance for relational data.
+
+Networking: CloudFront for content delivery, an Application Load Balancer (ALB) for ingress to EKS, and a foundational VPC.
+
+Security: HashiCorp Vault for secrets management, static analysis with SonarQube, and infrastructure/image scanning with Checkov and Trivy.
+
+Observability: A unified stack including Prometheus, Grafana, Loki, and Jaeger for tracing.
+
+CI/CD: GitOps with Argo CD for continuous deployment to EKS, with CI pipelines managed by GitHub Actions.
+
+This repository is structured to support this architecture, with dedicated directories for Infrastructure as Code (IaC), platform services, application code, and CI/CD configurations.
+
+Follow the step-by-step guides in each directory to build, deploy, and operate the platform.
