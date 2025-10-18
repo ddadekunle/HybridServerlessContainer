@@ -43,7 +43,7 @@ variable "eks_cluster_version" {
 variable "eks_node_instance_types" {
   description = "A list of the EC2 instances types used in the EKS"
   type        = set(string)
-  default     = ["t3.medium", "t3.micro"]
+  default     = ["t3.medium"]
 }
 
 variable "eks_node_min_size" {

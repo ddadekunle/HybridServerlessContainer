@@ -8,3 +8,15 @@ spec:
   project: default
   source:
     repoURL: 'https://github.com/ddadekunle/HybridServerlessContainer.git'
+    path: platform/helm/argocd
+    targetRevision: HEAD
+    helm:
+      valueFiles:
+        - values.yaml
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
